@@ -26,7 +26,7 @@ button.pri{background:var(--hi);color:#122}
 #tName{font-size:22px;font-weight:800;line-height:1.15}
 #dist{font-size:40px;font-weight:800;line-height:1.05;color:var(--hi);white-space:nowrap}
 #sub{font-size:13px;color:var(--mute)}
-.pn{display:flex;gap:6px;margin-top:4px}.pn button{flex:1;min-height:40px;font-size:14px}
+.pn{display:flex;gap:6px;margin-top:4px}.pn button{flex:1;min-height:40px;font-size:13px;padding:0 6px;white-space:nowrap}
 #wrap{position:relative;flex:1}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#e9e6dd}
 #banner{position:absolute;top:10px;left:10px;right:10px;background:var(--hi);color:#122;border-radius:14px;padding:10px 12px;font-weight:700;display:none;gap:8px;align-items:center}
@@ -64,7 +64,7 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;bor
     <div id="tName">CP1</div>
     <div id="dist">—</div>
     <div id="sub">Tap “Start” to turn on GPS</div>
-    <div class="pn"><button id="prev">‹ Prev</button><button id="next">Next ›</button></div>
+    <div class="pn"><button id="prev">‹ Prev</button><button id="mode"></button><button id="next">Next ›</button></div>
   </div>
 </header>
 <div id="wrap">
@@ -102,6 +102,7 @@ const DEF=[
 ];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.pts)S={pts:DEF.map(p=>({...p})),cal:[],target:'cp1',track:[],seen:0};
+if(!S.nav)S.nav='route';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let fix=null,head=null,headT=0,course=null,mode=null,watchId=null,arrived='',calVer=0,trackPix=[],follow=false,wake=null;
@@ -131,6 +132,35 @@ const ptEN=p=>p.g?enOf(p.g.lat,p.g.lon):pixToEN(p.x,p.y);
 const fmt=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(2)+' km';
 const tgt=()=>S.pts.find(p=>p.id===S.target)||S.pts[0];
 
+/* ---------- red route network (traced from the map) ---------- */
+const ROUTE={"n":[[555.6,268.0],[470.0,650.0],[267.7,181.7],[559.8,463.0],[322.0,603.0],[597.0,170.2],[554.7,272.7],[553.8,254.0],[166.8,166.0],[576.7,397.3],[349.0,389.0],[172.3,156.7],[246.7,168.3],[334.0,301.0],[392.0,318.0],[468,668]],"e":[[10,3,[[349.0,389.0],[364.0,394.0],[376.0,405.0],[383.0,420.0],[383.0,431.0],[414.0,463.0],[440.0,479.0],[456.0,482.0],[502.0,479.0],[506.0,476.0],[520.0,475.0],[535.0,471.0],[549.0,464.0],[559.8,463.0]]],[1,4,[[470.0,650.0],[404.0,640.0],[383.0,634.0],[360.0,624.0],[322.0,603.0]]],[2,12,[[267.7,181.7],[267.0,175.0],[262.0,169.0],[256.0,166.0],[249.0,166.0],[246.7,168.3]]],[3,4,[[559.8,463.0],[559.0,473.0],[552.0,485.0],[536.0,505.0],[518.0,519.0],[471.0,535.0],[412.0,525.0],[395.0,536.0],[386.0,548.0],[372.0,560.0],[361.0,561.0],[348.0,567.0],[326.0,591.0],[322.0,603.0]]],[4,8,[[322.0,603.0],[313.0,602.0],[297.0,595.0],[286.0,588.0],[271.0,583.0],[265.0,578.0],[259.0,569.0],[259.0,546.0],[241.0,503.0],[227.0,489.0],[211.0,477.0],[205.0,475.0],[198.0,467.0],[195.0,436.0],[196.0,410.0],[184.0,341.0],[182.0,301.0],[178.0,280.0],[174.0,222.0],[168.0,188.0],[166.8,166.0]]],[5,5,[[597.0,170.2],[591.0,168.0],[587.0,157.0],[564.0,121.0],[563.0,114.0],[567.0,104.0],[588.0,84.0],[616.0,69.0],[631.0,58.0],[656.0,55.0],[713.0,59.0],[717.0,63.0],[734.0,111.0],[738.0,117.0],[739.0,129.0],[719.0,135.0],[684.0,139.0],[643.0,154.0],[619.0,159.0],[597.0,170.2]]],[5,7,[[597.0,170.2],[595.0,177.0],[595.0,187.0],[598.0,196.0],[596.0,210.0],[587.0,222.0],[571.0,234.0],[553.8,254.0]]],[6,0,[[554.7,272.7],[555.6,268.0]]],[7,0,[[553.8,254.0],[555.6,268.0]]],[6,9,[[554.7,272.7],[543.0,280.0],[546.0,294.0],[545.0,307.0],[541.0,310.0],[527.0,311.0],[525.0,314.0],[526.0,325.0],[539.0,342.0],[560.0,351.0],[579.0,362.0],[586.0,369.0],[586.0,385.0],[576.7,397.3]]],[3,9,[[559.8,463.0],[568.0,453.0],[578.0,433.0],[580.0,417.0],[577.0,410.0],[576.7,397.3]]],[8,11,[[166.8,166.0],[156.0,166.0],[152.0,162.0],[151.0,152.0],[153.0,150.0],[166.0,150.0],[172.3,156.7]]],[7,14,[[553.8,254.0],[539.0,255.0],[527.0,263.0],[511.0,268.0],[495.0,278.0],[474.0,277.0],[452.0,284.0],[416.0,305.0],[396.0,309.0],[392.0,313.0],[392.0,318.0]]],[10,13,[[349.0,389.0],[342.0,394.0],[342.0,408.0],[337.0,413.0],[320.0,412.0],[299.0,405.0],[293.0,398.0],[277.0,358.0],[266.0,343.0],[256.0,323.0],[254.0,315.0],[254.0,305.0],[256.0,303.0],[264.0,303.0],[280.0,311.0],[289.0,311.0],[302.0,304.0],[318.0,304.0],[328.0,307.0],[334.0,301.0]]],[8,11,[[166.8,166.0],[172.3,156.7]]],[11,12,[[172.3,156.7],[232.0,163.0],[236.0,167.0],[246.7,168.3]]],[2,12,[[267.7,181.7],[257.0,180.0],[246.7,168.3]]],[13,2,[[334.0,301.0],[333.0,297.0],[328.0,293.0],[286.0,276.0],[276.0,266.0],[274.0,255.0],[278.0,235.0],[278.0,217.0],[271.0,187.0],[267.7,181.7]]],[14,9,[[392.0,318.0],[397.0,322.0],[422.0,330.0],[432.0,331.0],[458.0,341.0],[510.0,375.0],[547.0,380.0],[561.0,386.0],[576.7,397.3]]],[13,14,[[334.0,301.0],[362,306],[392.0,318.0]]],[1,15,[[470.0,650.0],[468,668]]]]};
+const EL=ROUTE.e.map(([a,b,p])=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{a,b,p,c,L:c[c.length-1]}});
+const ADJ=ROUTE.n.map(()=>[]);EL.forEach((e,i)=>{ADJ[e.a].push([e.b,i,e.L]);ADJ[e.b].push([e.a,i,e.L])});
+function proj(x,y){let best=null;
+  EL.forEach((e,ei)=>{for(let i=1;i<e.p.length;i++){const[x1,y1]=e.p[i-1],[x2,y2]=e.p[i],dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1;
+    let u=((x-x1)*dx+(y-y1)*dy)/l2;u=Math.max(0,Math.min(1,u));const px=x1+u*dx,py=y1+u*dy,d=Math.hypot(x-px,y-py);
+    if(!best||d<best.d)best={ei,t:e.c[i-1]+u*Math.sqrt(l2),x:px,y:py,d}}});return best}
+function sub(ei,t0,t1){const e=EL[ei],out=[],fw=t1>=t0,lo=Math.min(t0,t1),hi=Math.max(t0,t1);
+  const at=t=>{let i=1;while(i<e.p.length-1&&e.c[i]<t)i++;const s=(t-e.c[i-1])/((e.c[i]-e.c[i-1])||1);return[e.p[i-1][0]+s*(e.p[i][0]-e.p[i-1][0]),e.p[i-1][1]+s*(e.p[i][1]-e.p[i-1][1])]};
+  out.push(at(lo));for(let i=0;i<e.p.length;i++)if(e.c[i]>lo&&e.c[i]<hi)out.push(e.p[i]);out.push(at(hi));return fw?out:out.reverse()}
+function routePath(A,B){
+  let best={cost:Infinity,pts:null};
+  if(A.ei===B.ei)best={cost:Math.abs(A.t-B.t),pts:sub(A.ei,A.t,B.t)};
+  const EA=EL[A.ei],n=ROUTE.n.length,dist=new Array(n).fill(Infinity),prev=new Array(n).fill(null),done=new Array(n).fill(false);
+  dist[EA.a]=A.t;prev[EA.a]={src:'a'};if(EA.L-A.t<dist[EA.b]){dist[EA.b]=EA.L-A.t;prev[EA.b]={src:'b'}}
+  for(;;){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&dist[i]<Infinity&&(u<0||dist[i]<dist[u]))u=i;if(u<0)break;done[u]=true;
+    for(const[v,ei,L]of ADJ[u])if(dist[u]+L<dist[v]){dist[v]=dist[u]+L;prev[v]={u,ei}}}
+  const EB=EL[B.ei];
+  for(const[end,cost]of[[EB.a,dist[EB.a]+B.t],[EB.b,dist[EB.b]+EB.L-B.t]]){
+    if(cost>=best.cost)continue;
+    const chain=[];let v=end;while(prev[v]&&prev[v].u!==undefined){chain.unshift([prev[v].u,v,prev[v].ei]);v=prev[v].u}
+    let pts=sub(A.ei,A.t,prev[v].src==='a'?0:EA.L);
+    for(const[u,w,ei]of chain){const e=EL[ei];pts=pts.concat(e.a===u?sub(ei,0,e.L):sub(ei,e.L,0))}
+    pts=pts.concat(sub(B.ei,end===EB.a?0:EB.L,B.t));best={cost,pts}}
+  return best.pts;
+}
+let navPath=null,joinPt=null;
+
 /* ---------- map canvas ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d'),img=new Image();let V={s:1,tx:0,ty:0},dpr=1,W=0,H=0,touched=false;
 img.onload=draw;img.onerror=()=>toast('Could not load the map image');img.src='map.jpg';
@@ -146,7 +176,12 @@ function draw(){
   if(trackPix.length>1){ctx.beginPath();trackPix.forEach((p,i)=>i?ctx.lineTo(sx(p.x),sy(p.y)):ctx.moveTo(sx(p.x),sy(p.y)));ctx.strokeStyle='#1f6fd1';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke()}
   for(const c of S.cal){ctx.strokeStyle='#007a8a';ctx.lineWidth=2;ctx.strokeRect(sx(c.x)-6,sy(c.y)-6,12,12)}
   const t=tgt(),me=myPix();
-  if(me){ctx.setLineDash([6,6]);ctx.strokeStyle='#d01a6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
+  if(me&&S.nav==='route'&&navPath){
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();navPath.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));
+    ctx.strokeStyle='#ffffffcc';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#7a1fd6';ctx.lineWidth=5;ctx.stroke();
+    ctx.setLineDash([6,6]);ctx.strokeStyle='#7a1fd6';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(navPath[0][0]),sy(navPath[0][1]));
+    const L=navPath[navPath.length-1];ctx.moveTo(sx(L[0]),sy(L[1]));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
+  else if(me){ctx.setLineDash([6,6]);ctx.strokeStyle='#d01a6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
   ctx.font='bold 13px -apple-system,sans-serif';ctx.textAlign='center';
   for(const p of S.pts){
     const X=sx(p.x),Y=sy(p.y),on=p.id===S.target,r=p.k==='cp'?11:7;
@@ -239,10 +274,23 @@ function update(){
   const h=curHead();parts.push(h==null?'arrow relative to north':(head!=null&&Date.now()-headT<3000?'compass':'walking direction'));
   if(offline)parts.push('works offline ✓');
   if(fix&&S.cal.length){
-    const me=enOf(fix.lat,fix.lon),te=ptEN(t),de=te.e-me.e,dn=te.n-me.n,d=Math.hypot(de,dn);
-    bearing=(Math.atan2(de,dn)/D2R+360)%360;$('#dist').textContent=fmt(d);
+    const me=enOf(fix.lat,fix.lon),te=ptEN(t),d=Math.hypot(te.e-me.e,te.n-me.n);let aim=te,shown=d,note='';navPath=null;
+    if(S.nav==='route'){
+      const mp=myPix(),A=proj(mp.x,mp.y),B=proj(t.x,t.y),pts=routePath(A,B);
+      if(pts&&pts.length>1){navPath=pts;
+        const P=pts.map(q=>pixToEN(q[0],q[1])),off=Math.hypot(P[0].e-me.e,P[0].n-me.n),tail=Math.hypot(te.e-P[P.length-1].e,te.n-P[P.length-1].n);
+        let along=0,look=null;for(let i=1;i<P.length;i++){const sl=Math.hypot(P[i].e-P[i-1].e,P[i].n-P[i-1].n);
+          if(!look&&along+sl>=40){const f=(40-along)/(sl||1);look={e:P[i-1].e+f*(P[i].e-P[i-1].e),n:P[i-1].n+f*(P[i].n-P[i-1].n)}}along+=sl}
+        const offLim=Math.max(40,fix.acc*1.5);
+        if(off>offLim){aim=P[0];note='Off the red route by '+fmt(off)+' — arrow leads back to it'}
+        else{aim=look||te;note='On the red route'}
+        shown=off+along+tail;if(d<60)aim=te;
+      }
+    }
+    const de=aim.e-me.e,dn=aim.n-me.n;bearing=(Math.atan2(de,dn)/D2R+360)%360;$('#dist').textContent=fmt(shown);
     if(d<Math.max(25,fix.acc)&&arrived!==t.id){arrived=t.id;toast('You’re about at '+t.n+' — tap “I’m here”, then “Next”');}
-    $('#tLbl').textContent='Target · bearing '+Math.round(bearing)+'°';
+    $('#tLbl').textContent=(S.nav==='route'?(note||'Along red route'):'Straight line')+' · '+Math.round(bearing)+'°';
+    $('#tLbl').style.color=note.startsWith('Off')?'#ff8a93':'';
   }else{bearing=null;$('#dist').textContent='—';$('#tLbl').textContent=S.cal.length?'Target':'Target — tap “I’m here” at a known spot'}
   $('#sub').textContent=parts.join(' · ');draw();
 }
@@ -254,7 +302,9 @@ function loop(){
 }
 requestAnimationFrame(loop);setInterval(()=>{if(head!=null)draw()},700);
 function step(dir){const cps=S.pts.filter(p=>p.k==='cp');let i=cps.findIndex(p=>p.id===S.target);i=(i+dir+cps.length)%cps.length;S.target=cps[i].id;arrived='';save();update()}
-$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+const modeLbl=()=>{$('#mode').textContent=S.nav==='route'?'Red route':'Straight'};modeLbl();
+$('#mode').onclick=()=>{S.nav=S.nav==='route'?'direct':'route';save();modeLbl();update();toast(S.nav==='route'?'Arrow follows the red route':'Arrow points straight at the target')};$('#prev').onclick=()=>step(-1);
 function centerMe(){const m=myPix();if(!m)return;V.tx=W/2-m.x*V.s;V.ty=H/2-m.y*V.s;draw()}
 $('#me').onclick=()=>{if(!myPix()){toast(fix?'Calibrate first with “I’m here”':'Turn on GPS first');return}if(V.s<1.5)zoomAt(W/2,H/2,2/V.s*1.2);follow=true;centerMe();toast('Map is following you — drag to stop')};
 
@@ -306,7 +356,8 @@ function help(){
   <li>Tap <b>Start</b> and allow Location and Motion &amp; Orientation (compass).</li>
   <li>At <b>HQ</b>, tap “I’m here”, then tap HQ on the map. This first calibration ties the drawing to your real position.</li>
   <li>At every CP or junction you recognise, repeat “I’m here”. With two or more points the arrow and blue dot get much more accurate.</li>
-  <li>The yellow arrow points to the target in a <b>straight line</b>. Walk the trails and use the blue dot to see which trail you’re on. The blue line is your track back.</li>
+  <li>By default the yellow arrow <b>follows the red route</b>: it points to a spot about 40 m ahead on the red line, and the distance is measured along the route. The purple line on the map shows the way to your target. If you drift more than ~40 m off the red line, the label turns red and the arrow leads you back to it. Tap “Red route” to switch to a straight-line arrow.</li>
+  <li>The blue line is your own track — use it to retrace your steps.</li>
   <li>Hold the phone flat for a correct compass. Locking the screen pauses GPS — reopen the app and it resumes.</li></ol>
   <p><b>Important:</b> the map is hand-drawn and not to scale, so distances are approximate, especially before the second calibration. CP names and spots are my reading of the drawing — fix them under “Points” if needed.</p>
   <div class="grid2"><button class="pri" data-b="x">Got it</button></div>`);
