@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -7,83 +7,136 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Twilight Zone RFC">
-<meta name="theme-color" content="#0e2419">
+<meta name="theme-color" content="#0b1f15">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Twilight Zone RFC</title>
 <style>
-:root{--bg:#0e2419;--card:#163526;--ink:#f3f7ef;--mute:#a9bfb0;--hi:#e8ff3d;--red:#ff5a66;--blue:#3aa0ff}
+:root{--bg:#0b1f15;--card:#12301f;--card2:#1a3f2a;--line:#ffffff1c;--ink:#f3f7ef;--mute:#9fb8a7;--hi:#e8ff3d;--red:#ff5a66;--ok:#4ade80;--warn:#fbbf24;--route:#8b2cf5}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
-button{font:inherit;color:inherit;border:0;border-radius:14px;background:#23503a;min-height:48px;padding:0 14px;font-weight:600}
-button:active{filter:brightness(1.3)}
-button.pri{background:var(--hi);color:#122}
-#nav{display:flex;gap:14px;align-items:center;padding:12px 14px;background:var(--card)}
-.dial{position:relative;width:150px;height:150px;flex:none}
-.dial svg{position:absolute;inset:0;width:100%;height:100%}
-.info{flex:1;display:flex;flex-direction:column;gap:2px}
-#tName{font-size:22px;font-weight:800;line-height:1.15}
-#dist{font-size:40px;font-weight:800;line-height:1.05;color:var(--hi);white-space:nowrap}
-#sub{font-size:13px;color:var(--mute)}
-.pn{display:flex;gap:6px;margin-top:4px}.pn button{flex:1;min-height:40px;font-size:13px;padding:0 6px;white-space:nowrap}
-#wrap{position:relative;flex:1}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#e9e6dd}
-#banner{position:absolute;top:10px;left:10px;right:10px;background:var(--hi);color:#122;border-radius:14px;padding:10px 12px;font-weight:700;display:none;gap:8px;align-items:center}
-#banner span{flex:1}#banner button{background:#122;color:#fff;min-height:38px}
-#toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;display:none;max-width:90%;text-align:center}
-#bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--card)}
-#bar button{font-size:15px;padding:0 4px}
-#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:5}
-#sheet>div{background:var(--card);width:100%;max-height:85%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-#sheet h2{margin:0 0 10px;font-size:22px}
-#sheet p,#sheet li{color:#dfe9e2;font-size:15px}
-.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14}
-.row b{flex:1}.row small{color:var(--mute);direction:ltr}
-.row button{min-height:40px;font-size:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-input{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0e2419;color:var(--ink)}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:#ffffff1a;margin-inline-start:6px}
-@media (max-width:380px){.dial{width:120px;height:120px}#dist{font-size:32px}}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top);-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--card2);min-height:44px;padding:0 14px;font-weight:650;cursor:pointer}
+button:active{filter:brightness(1.35)}
+button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+button.pri{background:var(--hi);color:#0b1f15}
+button.danger{background:#5a1f26}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+#nav{background:var(--card);padding:8px 12px 10px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.trow{display:flex;align-items:center;gap:8px}
+.trow button{min-width:44px;padding:0;font-size:22px}
+.tgt{flex:1;text-align:center}
+.tgt small{display:block;font-size:12px;color:var(--mute)}
+#tName{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid{display:flex;align-items:center;gap:14px}
+.dial{width:124px;height:124px;flex:none}
+.dial svg{width:100%;height:100%;display:block}
+.num{flex:1}
+#dist{font-size:44px;font-weight:850;line-height:1;color:var(--hi);white-space:nowrap;letter-spacing:-.5px}
+#eta{font-size:15px;color:var(--ink);margin-top:6px;white-space:nowrap}
+#eta b{font-weight:750}
+#how{font-size:13px;color:var(--mute);margin-top:2px}
+#guide{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:8px 12px;min-height:48px}
+#guide.off{background:#5a1f26}
+#guide.arr{background:#1f5a32}
+#gIco{width:30px;height:30px;flex:none}
+#gTxt{font-size:16px;font-weight:650;line-height:1.25}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#ffffff12;color:var(--mute);white-space:nowrap;min-height:0;font-weight:600}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--mute)}
+button.chip{padding:3px 10px;color:var(--ink);background:#ffffff1f}
+@media (max-width:370px){.dial{width:104px;height:104px}#dist{font-size:36px}}
+</style>
 <header id="nav">
-  <div class="dial">
-    <svg viewBox="-50 -50 100 100" aria-hidden="true">
-      <circle r="47" fill="#0e2419" stroke="#ffffff30" stroke-width="2"/>
-      <g id="rose">
-        <text y="-34" text-anchor="middle" font-size="11" font-weight="800" fill="#ff5a66">N</text>
-        <g stroke="#ffffff55" stroke-width="2"><line y1="-47" y2="-42" transform="rotate(90)"/><line y1="-47" y2="-42" transform="rotate(180)"/><line y1="-47" y2="-42" transform="rotate(270)"/></g>
-      </g>
-      <g id="arw"><polygon points="0,-36 22,26 0,13 -22,26" fill="#e8ff3d" stroke="#0e2419" stroke-width="2" stroke-linejoin="round"/></g>
-    </svg>
+  <div class="trow">
+    <button id="prev" aria-label="Previous checkpoint">‹</button>
+    <div class="tgt"><small id="tLbl">Target</small><div id="tName">CP1</div></div>
+    <button id="next" aria-label="Next checkpoint">›</button>
   </div>
-  <div class="info">
-    <small id="tLbl" style="color:var(--mute)">Target</small>
-    <div id="tName">CP1</div>
-    <div id="dist">—</div>
-    <div id="sub">Tap “Start” to turn on GPS</div>
-    <div class="pn"><button id="prev">‹ Prev</button><button id="mode"></button><button id="next">Next ›</button></div>
+  <div class="mid">
+    <div class="dial">
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle r="48" fill="#0b1f15" stroke="#ffffff26" stroke-width="1.5"/>
+        <g id="rose">
+          <g id="ticks" stroke="#ffffff40" stroke-width="1.5"></g>
+          <text y="-33" text-anchor="middle" font-size="11" font-weight="800" fill="#ff5a66">N</text>
+          <text y="40" text-anchor="middle" font-size="8" fill="#9fb8a7">S</text>
+          <text x="38" y="3" text-anchor="middle" font-size="8" fill="#9fb8a7">E</text>
+          <text x="-38" y="3" text-anchor="middle" font-size="8" fill="#9fb8a7">W</text>
+        </g>
+        <g id="arw"><polygon points="0,-34 20,24 0,12 -20,24" fill="#e8ff3d" stroke="#0b1f15" stroke-width="2" stroke-linejoin="round"/></g>
+        <circle r="3" fill="#0b1f15"/>
+      </svg>
+    </div>
+    <div class="num">
+      <div id="dist">—</div>
+      <div id="eta">Tap <b>Start</b> to begin</div>
+      <div id="how"></div>
+    </div>
   </div>
+  <div id="guide"><svg id="gIco" viewBox="-15 -15 30 30" aria-hidden="true"><g id="gArw"><path d="M0 -11 L7 -2 L2.5 -2 L2.5 11 L-2.5 11 L-2.5 -2 L-7 -2 Z" fill="#e8ff3d"/></g></svg><div id="gTxt">Calibrate at a spot you know, then follow the arrow.</div></div>
+  <div class="chips"><span class="chip" id="cGps"><i></i>GPS off</span><span class="chip" id="cHead"><i></i>No heading</span><span class="chip" id="cCal"><i></i>Not calibrated</span><span class="chip" id="cOff"><i></i>Offline…</span><button class="chip" id="mode"></button><button class="chip" id="snd"></button></div>
 </header>
+
+<style>
+#wrap{position:relative;flex:1}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#e9e6dd}
+#banner{position:absolute;top:10px;left:10px;right:10px;background:var(--hi);color:#0b1f15;border-radius:14px;padding:8px 8px 8px 12px;font-weight:700;display:none;gap:8px;align-items:center;box-shadow:0 6px 20px #0006}
+#banner span{flex:1}#banner button{background:#0b1f15;color:#fff;min-height:38px}
+#toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;display:none;width:max-content;max-width:90%;text-align:center}
+#fab{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+#fab button{width:44px;height:44px;padding:0;border-radius:12px;background:#0b1f15e6;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 14px #0005}
+</style>
 <div id="wrap">
   <canvas id="cv"></canvas>
+  <div id="fab"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fitb" aria-label="Show whole map"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div id="banner"><span id="bTxt"></span><button id="bX">Cancel</button></div>
-  <div id="toast"></div>
+  <div id="toast" role="status"></div>
 </div>
+
+<style>
+#bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;padding:6px 2px;min-height:56px;background:transparent}
+#bar button.on{color:var(--ok)}
+#bar #go.pri{background:var(--hi);color:#0b1f15}
+#bar #sos{color:#ff8a93}
+#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:5}
+#sheet>div{background:var(--card);width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));-webkit-user-select:text;user-select:text}
+#sheet h2{margin:0 0 6px;font-size:22px}
+#sheet h3{margin:18px 0 4px;font-size:13px;color:var(--mute);font-weight:650}
+#sheet p,#sheet li{color:#dfe9e2;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row b{flex:1;font-weight:650}.row small{color:var(--mute);white-space:nowrap}
+.row button{min-height:40px;font-size:14px;padding:0 12px}
+.row.cur b{color:var(--hi)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--card2);border-radius:12px;padding:10px}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--mute)}
+.big{font:700 24px/1.3 ui-monospace,Menlo,monospace;background:#0b1f15;border-radius:12px;padding:12px;margin:8px 0;-webkit-user-select:all;user-select:all}
+a.call{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#c81e2e;color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+input{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0b1f15;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:#ffffff1a;margin-left:6px;font-weight:600}
+.bad{color:#ff8a93}.good{color:var(--ok)}
+</style>
 <nav id="bar">
-  <button id="go" class="pri">Start</button>
-  <button id="here">I’m here</button>
-  <button id="me">Me</button>
-  <button id="list">Points</button>
+  <button id="go" class="pri"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg><span>Start</span></button>
+  <button id="here"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>I’m here</span></button>
+  <button id="me"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Me</span></button>
+  <button id="list"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg><span>Points</span></button>
+  <button id="sos"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg><span>SOS</span></button>
 </nav>
-<div id="sheet"><div id="sh"></div></div>
+<div id="sheet"><div id="sh" role="dialog" aria-modal="true"></div></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const IW=1008,IH=756,R=6371000,D2R=Math.PI/180,MPP=1000/130,KEY='forestmap1';
+const IW=1008,IH=756,R=6371000,D2R=Math.PI/180,MPP=1000/130,KEY='forestmap1',VER='3.0';
 const DEF=[
  {id:'hq',n:'HQ Start',x:466,y:672,k:'cp'},
  {id:'cp1',n:'CP1',x:470,y:628,k:'cp'},
@@ -102,38 +155,44 @@ const DEF=[
 ];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.pts)S={pts:DEF.map(p=>({...p})),cal:[],target:'cp1',track:[],seen:0};
-if(!S.nav)S.nav='route';
+S.nav=S.nav||'route';if(S.sound==null)S.sound=true;S.track=S.track||[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let fix=null,head=null,headT=0,course=null,mode=null,watchId=null,arrived='',calVer=0,trackPix=[],follow=false,wake=null;
+let fix=null,head=null,headT=0,course=null,mode=null,watchId=null,arrived='',trackPix=[],follow=false,wake=null,offline=false;
+let nav=null,offSince=0,lastOffBeep=0,beeped=new Set();
 
 /* ---------- geo: sketch <-> GPS ---------- */
 function enOf(lat,lon){const o=S.cal[0];return{e:(lon-o.lon)*D2R*R*Math.cos(o.lat*D2R),n:(lat-o.lat)*D2R*R}}
-function fit(qx,qy){
-  const c=S.cal;if(!c.length)return null;
+function fit(qx,qy,c=S.cal){
+  if(!c.length)return null;
   const P=c.map(p=>{const en=enOf(p.lat,p.lon),d2=(p.x-qx)**2+(p.y-qy)**2;return{zr:p.x,zi:-p.y,wr:en.e,wi:en.n,w:1/(d2+40000),d2}});
   let spread=0;for(const a of c)for(const b of c)spread=Math.max(spread,Math.hypot(a.x-b.x,a.y-b.y));
   if(P.length<2||spread<60){const n=P.reduce((a,b)=>a.d2<b.d2?a:b);return{ar:MPP,ai:0,br:n.wr-MPP*n.zr,bi:n.wi-MPP*n.zi}}
   let W=0,zr=0,zi=0,wr=0,wi=0;for(const p of P){W+=p.w;zr+=p.w*p.zr;zi+=p.w*p.zi;wr+=p.w*p.wr;wi+=p.w*p.wi}
-  zr/=W;zi/=W;wr/=W;wi/=W;
-  let nr=0,ni=0,den=0;
+  zr/=W;zi/=W;wr/=W;wi/=W;let nr=0,ni=0,den=0;
   for(const p of P){const a=p.zr-zr,b=p.zi-zi,u=p.wr-wr,v=p.wi-wi;nr+=p.w*(a*u+b*v);ni+=p.w*(a*v-b*u);den+=p.w*(a*a+b*b)}
-  let ar=nr/den,ai=ni/den;const m=Math.hypot(ar,ai);
-  if(!(m>MPP/10&&m<MPP*10)){ar=MPP;ai=0}
+  let ar=nr/den,ai=ni/den;const m=Math.hypot(ar,ai);if(!(m>MPP/10&&m<MPP*10)){ar=MPP;ai=0}
   return{ar,ai,br:wr-(ar*zr-ai*zi),bi:wi-(ar*zi+ai*zr)};
 }
-function pixToEN(x,y){const f=fit(x,y),zr=x,zi=-y;return{e:f.ar*zr-f.ai*zi+f.br,n:f.ar*zi+f.ai*zr+f.bi}}
+function pixToEN(x,y,c){const f=fit(x,y,c);return{e:f.ar*x+f.ai*y+f.br,n:-f.ar*y+f.ai*x+f.bi}}
 function enToPix(e,n){
   let q={x:S.cal.reduce((s,p)=>s+p.x,0)/S.cal.length,y:S.cal.reduce((s,p)=>s+p.y,0)/S.cal.length},f;
   for(let i=0;i<3;i++){f=fit(q.x,q.y);const dr=e-f.br,di=n-f.bi,m=f.ar*f.ar+f.ai*f.ai;q={x:(dr*f.ar+di*f.ai)/m,y:-(di*f.ar-dr*f.ai)/m}}
   q.mpp=Math.hypot(f.ar,f.ai);return q;
 }
+function calErrors(){ // leave-one-out: how well each calibration point is predicted by the others
+  if(S.cal.length<3)return null;
+  return S.cal.map((c,i)=>{const rest=S.cal.filter((_,j)=>j!==i),p=pixToEN(c.x,c.y,rest),a=enOf(c.lat,c.lon);return Math.hypot(p.e-a.e,p.n-a.n)});
+}
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const ptEN=p=>p.g?enOf(p.g.lat,p.g.lon):pixToEN(p.x,p.y);
-const fmt=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(2)+' km';
+const fmt=d=>d<1000?Math.round(d/5)*5+' m':(d/1000).toFixed(d<10000?2:1)+' km';
+const fmtT=s=>{s=Math.max(0,Math.round(s/60));return s<60?s+' min':Math.floor(s/60)+' h '+String(s%60).padStart(2,'0')+' min'};
 const tgt=()=>S.pts.find(p=>p.id===S.target)||S.pts[0];
+const nearName=(x,y,lim=30)=>{let b=null,bd=lim;for(const p of S.pts){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=p}}return b?b.n:'map spot'};
 
 /* ---------- red route network (traced from the map) ---------- */
-const ROUTE={"n":[[555.6,268.0],[470.0,650.0],[267.7,181.7],[559.8,463.0],[322.0,603.0],[597.0,170.2],[554.7,272.7],[553.8,254.0],[166.8,166.0],[576.7,397.3],[349.0,389.0],[172.3,156.7],[246.7,168.3],[334.0,301.0],[392.0,318.0],[468,668]],"e":[[10,3,[[349.0,389.0],[364.0,394.0],[376.0,405.0],[383.0,420.0],[383.0,431.0],[414.0,463.0],[440.0,479.0],[456.0,482.0],[502.0,479.0],[506.0,476.0],[520.0,475.0],[535.0,471.0],[549.0,464.0],[559.8,463.0]]],[1,4,[[470.0,650.0],[404.0,640.0],[383.0,634.0],[360.0,624.0],[322.0,603.0]]],[2,12,[[267.7,181.7],[267.0,175.0],[262.0,169.0],[256.0,166.0],[249.0,166.0],[246.7,168.3]]],[3,4,[[559.8,463.0],[559.0,473.0],[552.0,485.0],[536.0,505.0],[518.0,519.0],[471.0,535.0],[412.0,525.0],[395.0,536.0],[386.0,548.0],[372.0,560.0],[361.0,561.0],[348.0,567.0],[326.0,591.0],[322.0,603.0]]],[4,8,[[322.0,603.0],[313.0,602.0],[297.0,595.0],[286.0,588.0],[271.0,583.0],[265.0,578.0],[259.0,569.0],[259.0,546.0],[241.0,503.0],[227.0,489.0],[211.0,477.0],[205.0,475.0],[198.0,467.0],[195.0,436.0],[196.0,410.0],[184.0,341.0],[182.0,301.0],[178.0,280.0],[174.0,222.0],[168.0,188.0],[166.8,166.0]]],[5,5,[[597.0,170.2],[591.0,168.0],[587.0,157.0],[564.0,121.0],[563.0,114.0],[567.0,104.0],[588.0,84.0],[616.0,69.0],[631.0,58.0],[656.0,55.0],[713.0,59.0],[717.0,63.0],[734.0,111.0],[738.0,117.0],[739.0,129.0],[719.0,135.0],[684.0,139.0],[643.0,154.0],[619.0,159.0],[597.0,170.2]]],[5,7,[[597.0,170.2],[595.0,177.0],[595.0,187.0],[598.0,196.0],[596.0,210.0],[587.0,222.0],[571.0,234.0],[553.8,254.0]]],[6,0,[[554.7,272.7],[555.6,268.0]]],[7,0,[[553.8,254.0],[555.6,268.0]]],[6,9,[[554.7,272.7],[543.0,280.0],[546.0,294.0],[545.0,307.0],[541.0,310.0],[527.0,311.0],[525.0,314.0],[526.0,325.0],[539.0,342.0],[560.0,351.0],[579.0,362.0],[586.0,369.0],[586.0,385.0],[576.7,397.3]]],[3,9,[[559.8,463.0],[568.0,453.0],[578.0,433.0],[580.0,417.0],[577.0,410.0],[576.7,397.3]]],[8,11,[[166.8,166.0],[156.0,166.0],[152.0,162.0],[151.0,152.0],[153.0,150.0],[166.0,150.0],[172.3,156.7]]],[7,14,[[553.8,254.0],[539.0,255.0],[527.0,263.0],[511.0,268.0],[495.0,278.0],[474.0,277.0],[452.0,284.0],[416.0,305.0],[396.0,309.0],[392.0,313.0],[392.0,318.0]]],[10,13,[[349.0,389.0],[342.0,394.0],[342.0,408.0],[337.0,413.0],[320.0,412.0],[299.0,405.0],[293.0,398.0],[277.0,358.0],[266.0,343.0],[256.0,323.0],[254.0,315.0],[254.0,305.0],[256.0,303.0],[264.0,303.0],[280.0,311.0],[289.0,311.0],[302.0,304.0],[318.0,304.0],[328.0,307.0],[334.0,301.0]]],[8,11,[[166.8,166.0],[172.3,156.7]]],[11,12,[[172.3,156.7],[232.0,163.0],[236.0,167.0],[246.7,168.3]]],[2,12,[[267.7,181.7],[257.0,180.0],[246.7,168.3]]],[13,2,[[334.0,301.0],[333.0,297.0],[328.0,293.0],[286.0,276.0],[276.0,266.0],[274.0,255.0],[278.0,235.0],[278.0,217.0],[271.0,187.0],[267.7,181.7]]],[14,9,[[392.0,318.0],[397.0,322.0],[422.0,330.0],[432.0,331.0],[458.0,341.0],[510.0,375.0],[547.0,380.0],[561.0,386.0],[576.7,397.3]]],[13,14,[[334.0,301.0],[362,306],[392.0,318.0]]],[1,15,[[470.0,650.0],[468,668]]]]};
+const ROUTE={"n":[[555.6,268.0],[470.0,650.0],[267.7,181.7],[559.8,463.0],[322.0,603.0],[597.0,170.2],[576.7,397.3],[349.0,389.0],[172.3,156.7],[246.7,168.3],[334.0,301.0],[392.0,318.0],[468,668]],"e":[[7,3,[[349.0,389.0],[364.0,394.0],[376.0,405.0],[383.0,420.0],[383.0,431.0],[414.0,463.0],[440.0,479.0],[456.0,482.0],[502.0,479.0],[506.0,476.0],[520.0,475.0],[535.0,471.0],[549.0,464.0],[559.8,463.0]]],[1,4,[[470.0,650.0],[404.0,640.0],[383.0,634.0],[360.0,624.0],[322.0,603.0]]],[2,9,[[267.7,181.7],[257.0,180.0],[246.7,168.3]]],[3,4,[[559.8,463.0],[559.0,473.0],[552.0,485.0],[536.0,505.0],[518.0,519.0],[471.0,535.0],[412.0,525.0],[395.0,536.0],[386.0,548.0],[372.0,560.0],[361.0,561.0],[348.0,567.0],[326.0,591.0],[322.0,603.0]]],[4,8,[[322.0,603.0],[313.0,602.0],[297.0,595.0],[286.0,588.0],[271.0,583.0],[265.0,578.0],[259.0,569.0],[259.0,546.0],[241.0,503.0],[227.0,489.0],[211.0,477.0],[205.0,475.0],[198.0,467.0],[195.0,436.0],[196.0,410.0],[184.0,341.0],[182.0,301.0],[178.0,280.0],[174.0,222.0],[168.0,188.0],[172.3,156.7]]],[5,0,[[597.0,170.2],[595.0,177.0],[595.0,187.0],[598.0,196.0],[596.0,210.0],[587.0,222.0],[571.0,234.0],[555.6,268.0]]],[0,6,[[555.6,268.0],[543.0,280.0],[546.0,294.0],[545.0,307.0],[541.0,310.0],[527.0,311.0],[525.0,314.0],[526.0,325.0],[539.0,342.0],[560.0,351.0],[579.0,362.0],[586.0,369.0],[586.0,385.0],[576.7,397.3]]],[3,6,[[559.8,463.0],[568.0,453.0],[578.0,433.0],[580.0,417.0],[577.0,410.0],[576.7,397.3]]],[0,11,[[555.6,268.0],[539.0,255.0],[527.0,263.0],[511.0,268.0],[495.0,278.0],[474.0,277.0],[452.0,284.0],[416.0,305.0],[396.0,309.0],[392.0,313.0],[392.0,318.0]]],[7,10,[[349.0,389.0],[342.0,394.0],[342.0,408.0],[337.0,413.0],[320.0,412.0],[299.0,405.0],[293.0,398.0],[277.0,358.0],[266.0,343.0],[256.0,323.0],[254.0,315.0],[254.0,305.0],[256.0,303.0],[264.0,303.0],[280.0,311.0],[289.0,311.0],[302.0,304.0],[318.0,304.0],[328.0,307.0],[334.0,301.0]]],[8,9,[[172.3,156.7],[232.0,163.0],[236.0,167.0],[246.7,168.3]]],[10,2,[[334.0,301.0],[333.0,297.0],[328.0,293.0],[286.0,276.0],[276.0,266.0],[274.0,255.0],[278.0,235.0],[278.0,217.0],[271.0,187.0],[267.7,181.7]]],[11,6,[[392.0,318.0],[397.0,322.0],[422.0,330.0],[432.0,331.0],[458.0,341.0],[510.0,375.0],[547.0,380.0],[561.0,386.0],[576.7,397.3]]],[10,11,[[334.0,301.0],[362,306],[392.0,318.0]]],[1,12,[[470.0,650.0],[468,668]]],[5,5,[[597.0,170.2],[591.0,168.0],[587.0,157.0],[564.0,121.0],[563.0,114.0],[567.0,104.0],[588.0,84.0],[616.0,69.0],[631.0,58.0],[656.0,55.0],[713.0,59.0],[717.0,63.0],[734.0,111.0],[738.0,117.0],[739.0,129.0],[719.0,135.0],[684.0,139.0],[643.0,154.0],[619.0,159.0],[597.0,170.2]]]]};
 const EL=ROUTE.e.map(([a,b,p])=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{a,b,p,c,L:c[c.length-1]}});
 const ADJ=ROUTE.n.map(()=>[]);EL.forEach((e,i)=>{ADJ[e.a].push([e.b,i,e.L]);ADJ[e.b].push([e.a,i,e.L])});
 function proj(x,y){let best=null;
@@ -143,9 +202,9 @@ function proj(x,y){let best=null;
 function sub(ei,t0,t1){const e=EL[ei],out=[],fw=t1>=t0,lo=Math.min(t0,t1),hi=Math.max(t0,t1);
   const at=t=>{let i=1;while(i<e.p.length-1&&e.c[i]<t)i++;const s=(t-e.c[i-1])/((e.c[i]-e.c[i-1])||1);return[e.p[i-1][0]+s*(e.p[i][0]-e.p[i-1][0]),e.p[i-1][1]+s*(e.p[i][1]-e.p[i-1][1])]};
   out.push(at(lo));for(let i=0;i<e.p.length;i++)if(e.c[i]>lo&&e.c[i]<hi)out.push(e.p[i]);out.push(at(hi));return fw?out:out.reverse()}
-function routePath(A,B){
-  let best={cost:Infinity,pts:null};
-  if(A.ei===B.ei)best={cost:Math.abs(A.t-B.t),pts:sub(A.ei,A.t,B.t)};
+function routePath(A,B){ // shortest path along the red route between two projected points; returns points + node markers
+  let best={cost:Infinity,pts:null,nodes:[]};
+  if(A.ei===B.ei)best={cost:Math.abs(A.t-B.t),pts:sub(A.ei,A.t,B.t),nodes:[]};
   const EA=EL[A.ei],n=ROUTE.n.length,dist=new Array(n).fill(Infinity),prev=new Array(n).fill(null),done=new Array(n).fill(false);
   dist[EA.a]=A.t;prev[EA.a]={src:'a'};if(EA.L-A.t<dist[EA.b]){dist[EA.b]=EA.L-A.t;prev[EA.b]={src:'b'}}
   for(;;){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&dist[i]<Infinity&&(u<0||dist[i]<dist[u]))u=i;if(u<0)break;done[u]=true;
@@ -153,13 +212,44 @@ function routePath(A,B){
   const EB=EL[B.ei];
   for(const[end,cost]of[[EB.a,dist[EB.a]+B.t],[EB.b,dist[EB.b]+EB.L-B.t]]){
     if(cost>=best.cost)continue;
-    const chain=[];let v=end;while(prev[v]&&prev[v].u!==undefined){chain.unshift([prev[v].u,v,prev[v].ei]);v=prev[v].u}
-    let pts=sub(A.ei,A.t,prev[v].src==='a'?0:EA.L);
-    for(const[u,w,ei]of chain){const e=EL[ei];pts=pts.concat(e.a===u?sub(ei,0,e.L):sub(ei,e.L,0))}
-    pts=pts.concat(sub(B.ei,end===EB.a?0:EB.L,B.t));best={cost,pts}}
-  return best.pts;
+    const chain=[];let v=end,guard=0;while(prev[v]&&prev[v].u!==undefined&&guard++<99){chain.unshift([prev[v].u,v,prev[v].ei]);v=prev[v].u}
+    if(!prev[v])continue;
+    let pts=sub(A.ei,A.t,prev[v].src==='a'?0:EA.L);const nodes=[{i:pts.length-1,node:v}];
+    for(const[u,w,ei]of chain){const e=EL[ei];pts=pts.concat((e.a===u?sub(ei,0,e.L):sub(ei,e.L,0)).slice(1));nodes.push({i:pts.length-1,node:w})}
+    pts=pts.concat(sub(B.ei,end===EB.a?0:EB.L,B.t).slice(1));best={cost,pts,nodes}}
+  return best;
 }
-let navPath=null,joinPt=null;
+// full navigation solution from current fix to a point
+function solve(t,me,mp){
+  const te=ptEN(t),direct=Math.hypot(te.e-me.e,te.n-me.n);
+  const r={te,direct,along:direct,off:0,path:null,P:null,cum:null,nodes:[]};
+  if(S.nav!=='route')return r;
+  const A=proj(mp.x,mp.y),B=proj(t.x,t.y),rp=routePath(A,B);if(!rp.pts||rp.pts.length<2)return r;
+  const P=rp.pts.map(q=>pixToEN(q[0],q[1])),cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i].e-P[i-1].e,P[i].n-P[i-1].n));
+  r.path=rp.pts;r.P=P;r.cum=cum;r.nodes=rp.nodes;
+  r.off=Math.hypot(P[0].e-me.e,P[0].n-me.n);
+  const tail=Math.hypot(te.e-P[P.length-1].e,te.n-P[P.length-1].n);
+  r.tail=tail;r.along=cum[cum.length-1]<30?direct:Math.max(direct,r.off+cum[cum.length-1]+tail);r.near=direct<Math.max(60,tail+40);return r;
+}
+function pointAt(P,cum,d){let i=1;while(i<P.length-1&&cum[i]<d)i++;const s=Math.max(0,Math.min(1,(d-cum[i-1])/((cum[i]-cum[i-1])||1)));return{e:P[i-1].e+s*(P[i].e-P[i-1].e),n:P[i-1].n+s*(P[i].n-P[i-1].n)}}
+function nextTurn(r){ // first real junction ahead, with turn direction
+  if(!r.P)return null;const{P,cum}=r,end=cum[cum.length-1];
+  for(const m of r.nodes){
+    const d=cum[m.i];if(d<8||d>end-8||ADJ[m.node].length<3)continue;
+    const a=pointAt(P,cum,Math.max(0,d-25)),b=P[m.i],c=pointAt(P,cum,Math.min(end,d+25));
+    const h1=Math.atan2(b.e-a.e,b.n-a.n),h2=Math.atan2(c.e-b.e,c.n-b.n);let ang=(h2-h1)/D2R;ang=((ang+540)%360)-180;
+    const s=Math.abs(ang),side=ang>0?'right':'left';
+    const txt=s<30?'Keep straight':s<60?'Bear '+side:s<125?'Turn '+side:'Sharp '+side;
+    return{d,ang,txt,node:m.node};
+  }
+  return null;
+}
+
+/* ---------- sound ---------- */
+let AC=null;
+function audioInit(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
+function beep(seq){if(!S.sound||!AC)return;try{let t=AC.currentTime+0.02;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.03);t+=d+0.09}}catch(e){}}
+const SND={turn:[[880,.12],[880,.12]],off:[[300,.35],[300,.35],[300,.35]],arrive:[[660,.15],[880,.15],[1175,.35]],back:[[660,.12],[990,.2]]};
 
 /* ---------- map canvas ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d'),img=new Image();let V={s:1,tx:0,ty:0},dpr=1,W=0,H=0,touched=false;
@@ -169,53 +259,59 @@ function resize(){const r=cv.getBoundingClientRect();dpr=devicePixelRatio||1;W=r
 const sx=x=>x*V.s+V.tx,sy=y=>y*V.s+V.ty;
 function myPix(){if(!fix||!S.cal.length)return null;const en=enOf(fix.lat,fix.lon);return enToPix(en.e,en.n)}
 function rebuildTrack(){trackPix=S.cal.length?S.track.map(t=>{const en=enOf(t[0],t[1]);return enToPix(en.e,en.n)}):[]}
+function poly(pts){ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])))}
 function draw(){
   if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#e9e6dd';ctx.fillRect(0,0,W,H);
   ctx.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.tx,dpr*V.ty);if(img.complete&&img.naturalWidth)ctx.drawImage(img,0,0,IW,IH);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  if(trackPix.length>1){ctx.beginPath();trackPix.forEach((p,i)=>i?ctx.lineTo(sx(p.x),sy(p.y)):ctx.moveTo(sx(p.x),sy(p.y)));ctx.strokeStyle='#1f6fd1';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke()}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';
+  if(trackPix.length>1){poly(trackPix.map(p=>[p.x,p.y]));ctx.strokeStyle='#1f6fd1';ctx.lineWidth=3;ctx.stroke()}
   for(const c of S.cal){ctx.strokeStyle='#007a8a';ctx.lineWidth=2;ctx.strokeRect(sx(c.x)-6,sy(c.y)-6,12,12)}
   const t=tgt(),me=myPix();
-  if(me&&S.nav==='route'&&navPath){
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();navPath.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));
-    ctx.strokeStyle='#ffffffcc';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#7a1fd6';ctx.lineWidth=5;ctx.stroke();
-    ctx.setLineDash([6,6]);ctx.strokeStyle='#7a1fd6';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(navPath[0][0]),sy(navPath[0][1]));
-    const L=navPath[navPath.length-1];ctx.moveTo(sx(L[0]),sy(L[1]));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
-  else if(me){ctx.setLineDash([6,6]);ctx.strokeStyle='#d01a6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
-  ctx.font='bold 13px -apple-system,sans-serif';ctx.textAlign='center';
+  if(me&&nav&&nav.path){
+    poly(nav.path);ctx.strokeStyle='#ffffffd0';ctx.lineWidth=10;ctx.stroke();ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--route')||'#8b2cf5';ctx.lineWidth=5.5;ctx.stroke();
+    ctx.setLineDash([5,6]);ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(nav.path[0][0]),sy(nav.path[0][1]));
+    const L=nav.path[nav.path.length-1];ctx.moveTo(sx(L[0]),sy(L[1]));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([]);
+    if(nav.turn){const q=ROUTE.n[nav.turn.node];ctx.beginPath();ctx.arc(sx(q[0]),sy(q[1]),9,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#8b2cf5';ctx.stroke()}
+  }else if(me){ctx.setLineDash([6,6]);ctx.strokeStyle='#d01a6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx(me.x),sy(me.y));ctx.lineTo(sx(t.x),sy(t.y));ctx.stroke();ctx.setLineDash([])}
+  ctx.font='600 13px -apple-system,system-ui,sans-serif';ctx.textAlign='center';
   for(const p of S.pts){
     const X=sx(p.x),Y=sy(p.y),on=p.id===S.target,r=p.k==='cp'?11:7;
     if(on){ctx.beginPath();ctx.arc(X,Y,20,0,7);ctx.strokeStyle='#d01a6e';ctx.lineWidth=4;ctx.stroke()}
     ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fillStyle=p.k==='cp'?'#ff3b4e':'#5b6b62';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();
     if(p.g){ctx.beginPath();ctx.arc(X,Y,3,0,7);ctx.fillStyle='#fff';ctx.fill()}
-    if(p.k!=='cp'&&!on&&V.s<0.9)continue;const lw=ctx.measureText(p.n).width+10;ctx.fillStyle=on?'#d01a6e':'#000a';ctx.fillRect(X-lw/2,Y-r-24,lw,19);ctx.fillStyle='#fff';ctx.fillText(p.n,X,Y-r-10);
+    if(p.k!=='cp'&&!on&&V.s<0.9)continue;
+    const lw=ctx.measureText(p.n).width+10;ctx.fillStyle=on?'#d01a6e':'#000b';ctx.fillRect(X-lw/2,Y-r-24,lw,19);ctx.fillStyle='#fff';ctx.fillText(p.n,X,Y-r-10);
   }
   if(me){
     const X=sx(me.x),Y=sy(me.y),ar=Math.max(10,fix.acc/me.mpp*V.s);
-    ctx.beginPath();ctx.arc(X,Y,ar,0,7);ctx.fillStyle='#3aa0ff33';ctx.fill();
-    const h=curHead();if(h!=null){const f=fit(me.x,me.y),rot=Math.atan2(f.ai,f.ar),a=(h*D2R)+rot;ctx.save();ctx.translate(X,Y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,42,-Math.PI/2-0.45,-Math.PI/2+0.45);ctx.closePath();ctx.fillStyle='#3aa0ff66';ctx.fill();ctx.restore()}
+    ctx.beginPath();ctx.arc(X,Y,ar,0,7);ctx.fillStyle='#3aa0ff30';ctx.fill();ctx.strokeStyle='#3aa0ff80';ctx.lineWidth=1;ctx.stroke();
+    const h=curHead();if(h!=null){const f=fit(me.x,me.y),rot=Math.atan2(f.ai,f.ar);ctx.save();ctx.translate(X,Y);ctx.rotate(h*D2R+rot);
+      const g=ctx.createRadialGradient(0,0,4,0,0,46);g.addColorStop(0,'#3aa0ffaa');g.addColorStop(1,'#3aa0ff00');
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,46,-Math.PI/2-0.5,-Math.PI/2+0.5);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.restore()}
     ctx.beginPath();ctx.arc(X,Y,9,0,7);ctx.fillStyle='#1a7cff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   }
 }
 new ResizeObserver(resize).observe(cv);
 const ptrs=new Map();let down=null,pinch=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});if(ptrs.size===1)down={x:e.offsetX,y:e.offsetY,t:Date.now(),moved:false};else down&&(down.moved=true);pinch=null});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});if(ptrs.size===1)down={x:e.offsetX,y:e.offsetY,t:Date.now(),moved:false};else if(down)down.moved=true;pinch=null});
 cv.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId),cur={x:e.offsetX,y:e.offsetY};ptrs.set(e.pointerId,cur);
   if(ptrs.size===1){touched=true;V.tx+=cur.x-prev.x;V.ty+=cur.y-prev.y;if(down&&Math.hypot(cur.x-down.x,cur.y-down.y)>8){down.moved=true;follow=false}}
-  else if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  else if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
     if(pinch){zoomAt(m.x,m.y,d/pinch.d);V.tx+=m.x-pinch.m.x;V.ty+=m.y-pinch.m.y}pinch={d,m};follow=false}
   draw()});
 const up=e=>{ptrs.delete(e.pointerId);pinch=null;if(!ptrs.size&&down&&!down.moved&&Date.now()-down.t<500)tap(down.x,down.y);if(!ptrs.size)down=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);down=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,e.deltaY<0?1.15:1/1.15);draw()},{passive:false});
 function zoomAt(x,y,k){touched=true;const ns=Math.min(12,Math.max(0.3,V.s*k));k=ns/V.s;V.tx=x-(x-V.tx)*k;V.ty=y-(y-V.ty)*k;V.s=ns}
-function hitPt(X,Y){let best=null,bd=20;for(const p of S.pts){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;best=p}}return best}
+$('#zin').onclick=()=>{zoomAt(W/2,H/2,1.5);if(follow)centerMe();draw()};$('#zout').onclick=()=>{zoomAt(W/2,H/2,1/1.5);if(follow)centerMe();draw()};
+$('#fitb').onclick=()=>{follow=false;touched=false;fitView();draw()};
+function hitPt(X,Y){let best=null,bd=22;for(const p of S.pts){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;best=p}}return best}
 function tap(X,Y){
   const ix=(X-V.tx)/V.s,iy=(Y-V.ty)/V.s,hit=hitPt(X,Y);
-  if(mode==='calib'){const p=hit||null;addCal(p?p.x:ix,p?p.y:iy,p);setMode(null);return}
-  if(mode==='add'){const id='u'+Date.now();S.pts.push({id,n:'Point '+(S.pts.filter(p=>p.id[0]==='u').length+1),x:ix,y:iy,k:'cp'});save();setMode(null);draw();openPt(id);return}
-  if(mode&&mode.startsWith('move:')){const p=S.pts.find(q=>q.id===mode.slice(5));if(p){p.x=ix;p.y=iy;save()}setMode(null);update();return}
+  if(mode==='calib'){addCal(hit?hit.x:ix,hit?hit.y:iy,hit);setMode(null);return}
+  if(mode==='add'){const id='u'+Date.now();S.pts.push({id,n:'Point '+(S.pts.filter(p=>p.id[0]==='u').length+1),x:ix,y:iy,k:'cp'});save();setMode(null);update();openPt(id);return}
+  if(mode&&mode.startsWith('move:')){const p=S.pts.find(q=>q.id===mode.slice(5));if(p){p.x=ix;p.y=iy;delete p.g;save()}setMode(null);update();return}
   if(hit)openPt(hit.id);
 }
 function setMode(m,txt){mode=m;$('#banner').style.display=m?'flex':'none';if(txt)$('#bTxt').textContent=txt}
@@ -224,151 +320,196 @@ $('#bX').onclick=()=>setMode(null);
 /* ---------- calibration ---------- */
 function addCal(x,y,p){
   if(!fix){toast('No GPS fix yet');return}
-  S.cal.push({x,y,lat:fix.lat,lon:fix.lon,acc:fix.acc});if(p)p.g={lat:fix.lat,lon:fix.lon};
-  save();calVer++;rebuildTrack();update();
-  toast(S.cal.length===1?'First calibration saved. Repeat at a second, distant point for better accuracy':'Calibrated with '+S.cal.length+' points — accuracy improving');
+  S.cal.push({x,y,lat:fix.lat,lon:fix.lon,acc:fix.acc,t:Date.now()});if(p)p.g={lat:fix.lat,lon:fix.lon};
+  save();rebuildTrack();beep(SND.back);
+  const errs=calErrors();let msg=S.cal.length===1?'Calibrated at '+nearName(x,y)+'. Add a second, distant point for accuracy':'Calibration point '+S.cal.length+' saved';
+  if(errs){const last=errs[errs.length-1],med=median(errs);if(last>Math.max(150,3*med))msg='This point disagrees with the others by '+fmt(last)+' — check you tapped the right spot (Points → Calibration)'}
+  toast(msg);update();
 }
 $('#here').onclick=()=>{
   if(!fix){toast('Turn on GPS first with “Start”');return}
-  setMode('calib','Tap your current spot on the map (GPS ±'+Math.round(fix.acc)+' m)');
-  if(fix.acc>40)toast('GPS accuracy is weak right now — wait a moment if you can');
+  setMode('calib','Tap where you are standing on the map (GPS ±'+Math.round(fix.acc)+' m)');
+  if(fix.acc>40)toast('GPS is weak (±'+Math.round(fix.acc)+' m) — wait a moment for a better fix if you can');
 };
 
 /* ---------- GPS + compass ---------- */
 function startGPS(){
   if(!navigator.geolocation){toast('This browser has no GPS support');return}
   if(watchId!=null)navigator.geolocation.clearWatch(watchId);
-  watchId=navigator.geolocation.watchPosition(onFix,e=>{$('#sub').textContent=e.code===1?'Location permission denied — enable it in Settings':'Waiting for GPS signal…'},{enableHighAccuracy:true,maximumAge:1000,timeout:30000});
+  watchId=navigator.geolocation.watchPosition(onFix,e=>{chip('cGps',e.code===1?'Location denied':'Searching GPS…','bad');if(e.code===1)toast('Location is blocked — Settings → Privacy → Location Services → Safari Websites → While Using')},{enableHighAccuracy:true,maximumAge:1000,timeout:30000});
 }
 function onFix(p){
-  const c=p.coords;fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy};
-  if(c.speed>0.7&&c.heading!=null&&!isNaN(c.heading))course=c.heading;
-  if(fix.acc<40){const L=S.track[S.track.length-1];let far=!L;
-    if(L){const dy=(fix.lat-L[0])*D2R*R,dx=(fix.lon-L[1])*D2R*R*Math.cos(fix.lat*D2R);far=Math.hypot(dx,dy)>8}
-    if(far){S.track.push([+fix.lat.toFixed(6),+fix.lon.toFixed(6)]);if(S.track.length>6000)S.track.shift();
+  const c=p.coords;if(c.accuracy>250&&fix)return;
+  fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,altAcc:c.altitudeAccuracy,t:p.timestamp||Date.now()};
+  if(c.speed>0.6&&c.heading!=null&&!isNaN(c.heading))course=c.heading;
+  if(fix.acc<40){const L=S.track[S.track.length-1];let step=Infinity;
+    if(L){const dy=(fix.lat-L[0])*D2R*R,dx=(fix.lon-L[1])*D2R*R*Math.cos(fix.lat*D2R);step=Math.hypot(dx,dy)}
+    if(step>8){if(L&&step<500&&S.trip)S.trip.dist+=step;S.track.push([+fix.lat.toFixed(6),+fix.lon.toFixed(6),Date.now()]);if(S.track.length>8000)S.track.shift();
       if(S.cal.length){const en=enOf(fix.lat,fix.lon);trackPix.push(enToPix(en.e,en.n))}if(S.track.length%5===0)save()}}
   update();if(follow)centerMe();
 }
 function onOri(e){let h=null;
-  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
-  else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
   if(h==null)return;h=(h+(screen.orientation?screen.orientation.angle:(window.orientation||0))+360)%360;
   if(head==null)head=h;else{const d=((h-head+540)%360)-180;head=(head+d*0.3+360)%360}headT=Date.now();
 }
 async function startCompass(){
-  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')toast('Compass not allowed — the arrow will follow your walking direction')}}catch(e){}
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')toast('Compass not allowed — the arrow will use your walking direction')}}catch(e){}
   addEventListener('deviceorientation',onOri,true);addEventListener('deviceorientationabsolute',onOri,true);
 }
-const curHead=()=>(head!=null&&Date.now()-headT<3000)?head:course;
+const compassLive=()=>head!=null&&Date.now()-headT<3000;
+const curHead=()=>compassLive()?head:course;
 async function keepAwake(){try{if('wakeLock'in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&watchId!=null){keepAwake();startGPS()}});
-$('#go').onclick=()=>{startCompass();startGPS();keepAwake();$('#go').textContent='On ✓';$('#go').classList.remove('pri');$('#sub').textContent='Waiting for GPS signal…';if(!S.cal.length)setTimeout(()=>toast('At a spot you can find on the map (like HQ), tap “I’m here”'),1500)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&watchId!=null){keepAwake();startGPS();audioInit()}});
+$('#go').onclick=()=>{
+  audioInit();beep([[880,.08]]);startCompass();startGPS();keepAwake();
+  if(!S.trip)S.trip={t0:Date.now(),dist:0};save();
+  const b=$('#go');b.classList.remove('pri');b.classList.add('on');b.querySelector('span').textContent='Running';
+  chip('cGps','Searching GPS…','warn');if(!S.cal.length)setTimeout(()=>toast('At a spot you can find on the map (like HQ), tap “I’m here”'),1500);
+};
 
 /* ---------- navigation ---------- */
-let bearing=null,arrA=0,roseA=0;
+let bearing=null,arrA=0,roseA=0,gAng=0;
+function chip(id,txt,cls){const c=$('#'+id);c.innerHTML='<i></i>'+esc(txt);c.querySelector('i').style.background=cls==='good'?'var(--ok)':cls==='warn'?'var(--warn)':cls==='bad'?'var(--red)':'var(--mute)'}
+function speed(){ // recent average walking speed in m/s from the track, else a forest default
+  const now=Date.now(),T=S.track.filter(t=>t[2]&&now-t[2]<10*60e3);if(T.length<3)return{v:0.9,est:true};
+  let d=0;for(let i=1;i<T.length;i++){const dy=(T[i][0]-T[i-1][0])*D2R*R,dx=(T[i][1]-T[i-1][1])*D2R*R*Math.cos(T[i][0]*D2R);d+=Math.hypot(dx,dy)}
+  const dt=(T[T.length-1][2]-T[0][2])/1000;if(dt<60||d<30)return{v:0.9,est:true};return{v:Math.max(0.3,Math.min(2,d/dt)),est:false}
+}
+function guide(txt,cls,ang){const g=$('#guide');g.className=cls||'';$('#gTxt').textContent=txt;gAng=ang==null?0:ang;$('#gArw').style.display=ang==null?'none':''}
 function update(){
   const t=tgt();$('#tName').textContent=t.n;
-  const parts=[];
-  if(fix)parts.push('GPS ±'+Math.round(fix.acc)+' m');
-  parts.push(S.cal.length?('calibrated: '+S.cal.length):'not calibrated');
-  const h=curHead();parts.push(h==null?'arrow relative to north':(head!=null&&Date.now()-headT<3000?'compass':'walking direction'));
-  if(offline)parts.push('works offline ✓');
-  if(fix&&S.cal.length){
-    const me=enOf(fix.lat,fix.lon),te=ptEN(t),d=Math.hypot(te.e-me.e,te.n-me.n);let aim=te,shown=d,note='';navPath=null;
-    if(S.nav==='route'){
-      const mp=myPix(),A=proj(mp.x,mp.y),B=proj(t.x,t.y),pts=routePath(A,B);
-      if(pts&&pts.length>1){navPath=pts;
-        const P=pts.map(q=>pixToEN(q[0],q[1])),off=Math.hypot(P[0].e-me.e,P[0].n-me.n),tail=Math.hypot(te.e-P[P.length-1].e,te.n-P[P.length-1].n);
-        let along=0,look=null;for(let i=1;i<P.length;i++){const sl=Math.hypot(P[i].e-P[i-1].e,P[i].n-P[i-1].n);
-          if(!look&&along+sl>=40){const f=(40-along)/(sl||1);look={e:P[i-1].e+f*(P[i].e-P[i-1].e),n:P[i-1].n+f*(P[i].n-P[i-1].n)}}along+=sl}
-        const offLim=Math.max(40,fix.acc*1.5);
-        if(off>offLim){aim=P[0];note='Off the red route by '+fmt(off)+' — arrow leads back to it'}
-        else{aim=look||te;note='On the red route'}
-        shown=off+along+tail;if(d<60)aim=te;
-      }
-    }
-    const de=aim.e-me.e,dn=aim.n-me.n;bearing=(Math.atan2(de,dn)/D2R+360)%360;$('#dist').textContent=fmt(shown);
-    if(d<Math.max(25,fix.acc)&&arrived!==t.id){arrived=t.id;toast('You’re about at '+t.n+' — tap “I’m here”, then “Next”');}
-    $('#tLbl').textContent=(S.nav==='route'?(note||'Along red route'):'Straight line')+' · '+Math.round(bearing)+'°';
-    $('#tLbl').style.color=note.startsWith('Off')?'#ff8a93':'';
-  }else{bearing=null;$('#dist').textContent='—';$('#tLbl').textContent=S.cal.length?'Target':'Target — tap “I’m here” at a known spot'}
-  $('#sub').textContent=parts.join(' · ');draw();
+  const cps=S.pts.filter(p=>p.k==='cp'),ci=cps.findIndex(p=>p.id===t.id);$('#tLbl').textContent=ci>=0?'Target '+(ci+1)+' of '+cps.length:'Target (landmark)';
+  if(fix)chip('cGps','GPS ±'+Math.round(fix.acc)+' m',fix.acc<=15?'good':fix.acc<=40?'warn':'bad');
+  chip('cHead',compassLive()?'Compass':course!=null?'Walking dir.':'No heading',compassLive()?'good':course!=null?'warn':'');
+  const errs=calErrors();chip('cCal',!S.cal.length?'Not calibrated':S.cal.length===1?'Cal 1 · rough':'Cal '+S.cal.length+(errs?' · ±'+fmt(median(errs)):''),!S.cal.length?'bad':S.cal.length===1?'warn':'good');
+  chip('cOff',offline?'Offline ready':'Not cached',offline?'good':'warn');
+  $('#mode').textContent=S.nav==='route'?'Route: red line':'Route: straight';$('#snd').textContent=S.sound?'Sound on':'Sound off';
+  nav=null;
+  if(!fix||!S.cal.length){bearing=null;$('#dist').textContent='—';
+    $('#eta').innerHTML=fix?'Calibrate with <b>I’m here</b>':'Tap <b>Start</b> to begin';$('#how').textContent='';
+    guide(fix?'Stand at a spot you can find on the map (HQ is best), tap “I’m here”, then tap that spot.':'Tap Start, allow Location and Motion, then calibrate at HQ.','',null);draw();return}
+  const me=enOf(fix.lat,fix.lon),mp=myPix(),r=solve(t,me,mp);nav=r;
+  let aim=r.te;
+  const offLim=Math.max(40,fix.acc*1.5),isOff=r.path&&!r.near&&r.off>offLim;
+  if(r.path){const look=pointAt(r.P,r.cum,Math.min(40,r.cum[r.cum.length-1]));aim=isOff?r.P[0]:look;if(r.near)aim=r.te}
+  r.turn=r.path&&!isOff&&!r.near?nextTurn(r):null;
+  bearing=(Math.atan2(aim.e-me.e,aim.n-me.n)/D2R+360)%360;
+  $('#dist').textContent=fmt(r.along);
+  const sp=speed();$('#eta').innerHTML='<b>'+fmtT(r.along/sp.v)+'</b> · '+(sp.est?'est. 3.2 km/h':(sp.v*3.6).toFixed(1)+' km/h');
+  $('#how').textContent=S.nav==='route'&&r.path?'via red route · direct '+fmt(r.direct):'straight line · '+Math.round(bearing)+'°';
+  const now=Date.now();
+  if(r.direct<Math.max(25,fix.acc)){
+    guide('You’re at '+t.n+'. Tap “I’m here” to lock it in, then ›','arr',null);
+    if(arrived!==t.id){arrived=t.id;beep(SND.arrive);toast('Arrived at '+t.n)}
+  }else if(isOff){
+    guide('Off the red route by '+fmt(r.off)+' — follow the arrow back to it','off',null);
+    if(!offSince)offSince=now;if(now-offSince>8000&&now-lastOffBeep>45000){lastOffBeep=now;beep(SND.off)}
+  }else{
+    if(offSince&&now-offSince>8000)beep(SND.back);offSince=0;
+    if(r.turn){guide('In '+fmt(r.turn.d)+': '+r.turn.txt+' at the junction','',r.turn.ang);
+      const k=t.id+':'+r.turn.node;if(r.turn.d<35&&!beeped.has(k)){beeped.add(k);beep(SND.turn)}}
+    else guide(r.near?t.n+' is '+fmt(r.direct)+' away — head '+Math.round(bearing)+'°':r.path?'Follow the red route '+fmt(r.along)+' to '+t.n:'Head '+Math.round(bearing)+'° — '+fmt(r.direct)+' to '+t.n,'',0);
+  }
+  draw();
 }
 function loop(){
-  const h=curHead()||0,want=bearing==null?0:bearing-h,wr=-h;
-  arrA+=(((want-arrA)%360+540)%360-180)*0.2;roseA+=(((wr-roseA)%360+540)%360-180)*0.2;
+  const h=curHead()||0,want=bearing==null?0:bearing-h;
+  arrA+=(((want-arrA)%360+540)%360-180)*0.2;roseA+=(((-h-roseA)%360+540)%360-180)*0.2;
   $('#arw').setAttribute('transform','rotate('+arrA.toFixed(1)+')');$('#rose').setAttribute('transform','rotate('+roseA.toFixed(1)+')');
+  $('#gArw').setAttribute('transform','rotate('+Math.max(-150,Math.min(150,gAng)).toFixed(0)+')');
   $('#arw').style.opacity=bearing==null?0.25:1;requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);setInterval(()=>{if(head!=null)draw()},700);
-function step(dir){const cps=S.pts.filter(p=>p.k==='cp');let i=cps.findIndex(p=>p.id===S.target);i=(i+dir+cps.length)%cps.length;S.target=cps[i].id;arrived='';save();update()}
-$('#next').onclick=()=>step(1);
-const modeLbl=()=>{$('#mode').textContent=S.nav==='route'?'Red route':'Straight'};modeLbl();
-$('#mode').onclick=()=>{S.nav=S.nav==='route'?'direct':'route';save();modeLbl();update();toast(S.nav==='route'?'Arrow follows the red route':'Arrow points straight at the target')};$('#prev').onclick=()=>step(-1);
+$('#ticks').innerHTML=Array.from({length:24},(_,i)=>`<line y1="-48" y2="${i%6?-45:-42}" transform="rotate(${i*15})"/>`).join('');
+requestAnimationFrame(loop);setInterval(()=>{if(head!=null)draw()},700);setInterval(()=>{if(fix)update()},5000);
+function step(dir){const cps=S.pts.filter(p=>p.k==='cp');let i=cps.findIndex(p=>p.id===S.target);i=(i+dir+cps.length)%cps.length;S.target=cps[i].id;arrived='';offSince=0;save();update()}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+$('#mode').onclick=()=>{S.nav=S.nav==='route'?'direct':'route';save();update();toast(S.nav==='route'?'Arrow follows the red route':'Arrow points straight at the target')};
+$('#snd').onclick=()=>{S.sound=!S.sound;save();audioInit();update();if(S.sound)beep(SND.turn)};
 function centerMe(){const m=myPix();if(!m)return;V.tx=W/2-m.x*V.s;V.ty=H/2-m.y*V.s;draw()}
-$('#me').onclick=()=>{if(!myPix()){toast(fix?'Calibrate first with “I’m here”':'Turn on GPS first');return}if(V.s<1.5)zoomAt(W/2,H/2,2/V.s*1.2);follow=true;centerMe();toast('Map is following you — drag to stop')};
+$('#me').onclick=()=>{if(!myPix()){toast(fix?'Calibrate first with “I’m here”':'Turn on GPS first');return}if(V.s<1.5)zoomAt(W/2,H/2,2/V.s*1.2);follow=true;centerMe();toast('Following you — drag the map to stop')};
 
 /* ---------- sheets ---------- */
-function sheet(html){$('#sh').innerHTML=html;$('#sheet').style.display='flex'}
+function sheet(html,onclick){$('#sh').innerHTML=html;$('#sheet').style.display='flex';$('#sh').onclick=onclick||null;$('#sh').scrollTop=0}
 function closeSheet(){$('#sheet').style.display='none'}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-function distTo(p){if(!fix||!S.cal.length)return'';const a=enOf(fix.lat,fix.lon),b=ptEN(p);return fmt(Math.hypot(b.e-a.e,b.n-a.n))}
+function routeDist(p){if(!fix||!S.cal.length)return'';const me=enOf(fix.lat,fix.lon),r=solve(p,me,myPix());return fmt(r.along)}
 function openPt(id){
-  const p=S.pts.find(q=>q.id===id);if(!p)return;
-  sheet(`<h2>${esc(p.n)}${p.g?'<span class="tag">GPS-fixed</span>':''}</h2><p>${distTo(p)?'Straight-line distance: '+distTo(p):''}</p>
+  const p=S.pts.find(q=>q.id===id);if(!p)return;const d=routeDist(p);
+  sheet(`<h2>${esc(p.n)}${p.g?'<span class="tag">GPS-fixed</span>':''}</h2><p>${d?esc(d)+(S.nav==='route'?' along the red route':' straight line'):'Distance shows after GPS + calibration.'}</p>
   <input id="nm" value="${esc(p.n)}" aria-label="Name">
-  <div class="grid2"><button class="pri" data-a="go">Set as target</button><button data-a="here">I’m here now</button>
+  <div class="grid2"><button class="pri" data-a="go">Navigate here</button><button data-a="here">I’m here now</button>
   <button data-a="ren">Save name</button><button data-a="mv">Move on map</button>
-  <button data-a="kind">${p.k==='cp'?'Make it a landmark':'Make it a checkpoint'}</button><button data-a="del" style="background:#5a1f26">Delete</button></div>
-  <div class="grid2"><button data-a="x">Close</button></div>`);
-  $('#sh').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+  <button data-a="kind">${p.k==='cp'?'Make it a landmark':'Make it a checkpoint'}</button><button class="danger" data-a="del">Delete</button></div>
+  <div class="grid2"><button data-a="x">Close</button></div>`,e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
     if(a==='go'){S.target=p.id;arrived='';save();update();closeSheet()}
     if(a==='here'){closeSheet();if(!fix){toast('Turn on GPS first');return}addCal(p.x,p.y,p)}
     if(a==='ren'){p.n=$('#nm').value.trim()||p.n;save();update();openPt(p.id)}
     if(a==='mv'){closeSheet();setMode('move:'+p.id,'Tap the correct spot for '+p.n)}
     if(a==='kind'){p.k=p.k==='cp'?'lm':'cp';save();update();openPt(p.id)}
     if(a==='del'){if(S.pts.length>1){S.pts=S.pts.filter(q=>q!==p);if(S.target===p.id)S.target=S.pts[0].id;save();update()}closeSheet()}
-    if(a==='x')closeSheet()};
+    if(a==='x')closeSheet()});
 }
-$('#list').onclick=()=>{
-  const rows=S.pts.map(p=>`<div class="row"><b>${esc(p.n)}${p.k==='cp'?'':'<span class="tag">landmark</span>'}</b><small>${distTo(p)}</small><button data-o="${esc(p.id)}">Edit</button><button class="pri" data-t="${esc(p.id)}">Go</button></div>`).join('');
+function pointsSheet(){
+  const rows=S.pts.map(p=>`<div class="row${p.id===S.target?' cur':''}"><b>${esc(p.n)}${p.k==='cp'?'':'<span class="tag">landmark</span>'}</b><small>${esc(routeDist(p))}</small><button data-o="${esc(p.id)}">Edit</button><button class="pri" data-t="${esc(p.id)}">Go</button></div>`).join('');
+  const errs=calErrors(),med=errs?median(errs):0;
+  const cal=S.cal.map((c,i)=>{const e=errs?errs[i]:null,bad=e!=null&&e>Math.max(150,3*med);return`<div class="row"><b>${i+1}. ${esc(nearName(c.x,c.y))}</b><small class="${bad?'bad':e!=null?'good':''}">${e!=null?(bad?'off by ':'±')+fmt(e):'GPS ±'+Math.round(c.acc)+' m'}</small><button class="danger" data-c="${i}">Remove</button></div>`}).join('')||'<p>No calibration yet. Use “I’m here” at HQ, then at each CP or junction you recognise.</p>';
+  const el=S.trip?(Date.now()-S.trip.t0)/1000:0,sp=speed();
   sheet(`<h2>Points</h2>${rows}
-  <div class="grid2"><button data-b="add">Add point on map</button><button data-b="home">Back to HQ</button>
-  <button data-b="undo">Undo last calibration</button><button data-b="trk">Clear track</button>
-  <button data-b="help">How to use</button><button data-b="reset" style="background:#5a1f26">Reset everything</button></div>
-  <p style="font-size:13px">Calibration points: ${S.cal.length} · Track points: ${S.track.length}</p>
-  <div class="grid2"><button data-b="x">Close</button></div>`);
-  $('#sh').onclick=e=>{const d=e.target.dataset||{};
+  <div class="grid2"><button data-b="add">Add point on map</button><button data-b="home">Back to HQ</button></div>
+  <h3>TRIP</h3><div class="stats"><div><b>${S.trip?fmt(S.trip.dist):'—'}</b><span>walked</span></div><div><b>${S.trip?fmtT(el):'—'}</b><span>elapsed</span></div><div><b>${sp.est?'—':(sp.v*3.6).toFixed(1)}</b><span>km/h now</span></div></div>
+  <div class="grid2"><button data-b="trip">Restart trip</button><button data-b="trk">Clear track line</button></div>
+  <h3>CALIBRATION ${errs?'· typical error ±'+esc(fmt(med)):''}</h3>${cal}
+  <h3>MORE</h3><div class="grid2"><button data-b="help">How to use</button><button class="danger" data-b="reset">Reset everything</button><button data-b="x">Close</button></div>
+  <p style="font-size:12px;color:var(--mute)">Twilight Zone RFC v${VER}</p>`,e=>{const d=e.target.closest('button')?.dataset||{};
     if(d.t){S.target=d.t;arrived='';save();update();closeSheet()}
     if(d.o)openPt(d.o);
+    if(d.c!=null){S.cal.splice(+d.c,1);save();rebuildTrack();update();pointsSheet()}
     if(d.b==='add'){closeSheet();setMode('add','Tap where the new point goes')}
-    if(d.b==='home'){S.target='hq';if(!S.pts.some(p=>p.id==='hq'))S.target=S.pts[0].id;save();update();closeSheet()}
-    if(d.b==='undo'){S.cal.pop();save();rebuildTrack();update();$('#list').onclick()}
-    if(d.b==='trk'){S.track=[];trackPix=[];save();draw();$('#list').onclick()}
+    if(d.b==='home'){S.target=S.pts.some(p=>p.id==='hq')?'hq':S.pts[0].id;save();update();closeSheet()}
+    if(d.b==='trip'){S.trip={t0:Date.now(),dist:0};save();pointsSheet()}
+    if(d.b==='trk'){S.track=[];trackPix=[];save();draw();pointsSheet()}
     if(d.b==='help')help();
-    if(d.b==='reset'){sheet(`<h2>Reset?</h2><p>This deletes calibration, the track and your point edits.</p><div class="grid2"><button data-r="1" style="background:#5a1f26">Yes, reset</button><button data-r="0">No</button></div>`);
-      $('#sh').onclick=ev=>{const r=ev.target.dataset&&ev.target.dataset.r;if(r==='1'){S={pts:DEF.map(p=>({...p})),cal:[],target:'cp1',track:[],seen:1};trackPix=[];save();update();closeSheet()}if(r==='0')closeSheet()}}
-    if(d.b==='x')closeSheet()};
-};
+    if(d.b==='reset')sheet(`<h2>Reset everything?</h2><p>This deletes calibration, track, trip and your point edits.</p><div class="grid2"><button class="danger" data-r="1">Yes, reset</button><button data-r="0">No</button></div>`,ev=>{const r=ev.target.dataset.r;if(r==='1'){S={pts:DEF.map(p=>({...p})),cal:[],target:'cp1',track:[],seen:1,nav:'route',sound:true};trackPix=[];save();update();closeSheet()}if(r==='0')pointsSheet()});
+    if(d.b==='x')closeSheet()});
+}
+$('#list').onclick=pointsSheet;
+const dms=(v,p,n)=>{const a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;return d+'° '+m+'′ '+s.toFixed(1)+'″ '+(v>=0?p:n)};
+function sosSheet(){
+  if(!fix){sheet(`<h2>Emergency</h2><p>No GPS position yet. Tap Start and allow Location, then open this again.</p><a class="call" href="tel:999">Call 999</a><p>From a mobile in Malaysia you can also dial <b>112</b>. Both need some phone signal.</p><div class="grid2"><button data-x="1">Close</button></div>`,e=>{if(e.target.dataset.x)closeSheet()});return}
+  const ll=fix.lat.toFixed(6)+', '+fix.lon.toFixed(6),age=Math.round((Date.now()-fix.t)/1000);
+  let near='';if(S.cal.length){const mp=myPix();let b=null,bd=Infinity;for(const p of S.pts){const e=ptEN(p),m=enOf(fix.lat,fix.lon),d=Math.hypot(e.e-m.e,e.n-m.n);if(d<bd){bd=d;b=p}}const pr=proj(mp.x,mp.y),off=pr.d*mp.mpp;near=`About ${fmt(bd)} from ${b.n}; ${off<60?'on':fmt(off)+' from'} the red route.`}
+  const msg=`EMERGENCY – I need help. My GPS position: ${ll} (±${Math.round(fix.acc)} m). ${near} https://maps.google.com/?q=${fix.lat.toFixed(6)},${fix.lon.toFixed(6)}`;
+  sheet(`<h2>Emergency</h2><p>Read this position to the operator:</p>
+  <div class="big">${ll}</div>
+  <p style="margin:0">${dms(fix.lat,'N','S')} · ${dms(fix.lon,'E','W')}<br>Accuracy ±${Math.round(fix.acc)} m${fix.alt!=null?' · altitude '+Math.round(fix.alt)+' m':''} · fix ${age}s ago${near?'<br>'+esc(near):''}</p>
+  <div class="grid2"><a class="call" href="tel:999">Call 999</a><a class="call" href="tel:112">Call 112</a></div>
+  <div class="grid2"><button data-a="copy">Copy position</button><button data-a="share">Send by message</button></div>
+  <p style="font-size:14px">999 is Malaysia’s emergency line; 112 also works from mobiles. Calls and texts need some signal — if you have none, move to higher, open ground and try again. Stay on the red route if you can: it is where vehicles and marshals travel.</p>
+  <div class="grid2"><button data-a="x">Close</button></div>`,async e=>{const a=e.target.closest('button')?.dataset.a;
+    if(a==='copy'){try{await navigator.clipboard.writeText(msg);toast('Position copied')}catch(err){toast('Copy failed — press and hold the numbers to copy')}}
+    if(a==='share'){try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);toast('Copied — paste it into a message')}}catch(err){}}
+    if(a==='x')closeSheet()});
+}
+$('#sos').onclick=sosSheet;
 function help(){
   sheet(`<h2>How to use</h2><ol>
-  <li><b>Before the forest (while online):</b> open the link in Safari → Share → “Add to Home Screen”. Open it once from the icon and check the small status line says “works offline ✓”.</li>
-  <li>Tap <b>Start</b> and allow Location and Motion &amp; Orientation (compass).</li>
-  <li>At <b>HQ</b>, tap “I’m here”, then tap HQ on the map. This first calibration ties the drawing to your real position.</li>
-  <li>At every CP or junction you recognise, repeat “I’m here”. With two or more points the arrow and blue dot get much more accurate.</li>
-  <li>By default the yellow arrow <b>follows the red route</b>: it points to a spot about 40 m ahead on the red line, and the distance is measured along the route. The purple line on the map shows the way to your target. If you drift more than ~40 m off the red line, the label turns red and the arrow leads you back to it. Tap “Red route” to switch to a straight-line arrow.</li>
-  <li>The blue line is your own track — use it to retrace your steps.</li>
+  <li><b>Before the forest, while online:</b> open the link in Safari → Share → “Add to Home Screen”. Open it from the icon once and check the chip says <b>Offline ready</b>.</li>
+  <li>Tap <b>Start</b> and allow Location and Motion &amp; Orientation.</li>
+  <li><b>Calibrate:</b> at HQ tap <b>I’m here</b>, then tap HQ on the map. Repeat at every CP or junction you recognise — two or more points make the blue dot and distances much more accurate. If a point disagrees with the others, Points → Calibration flags it so you can remove it.</li>
+  <li><b>Follow the red route:</b> the yellow arrow points about 40 m ahead along the red line, and the purple line shows the whole way to your target. The bar under the compass tells you the next junction (“In 120 m: Turn left”). Distance and time are along the route.</li>
+  <li>If you stray more than ~40 m from the red line, the bar turns red, three low beeps sound, and the arrow leads you back.</li>
+  <li><b>Sounds:</b> two beeps before a junction, a rising chime on arrival. iPhone’s silent switch mutes them.</li>
+  <li><b>SOS</b> shows your exact coordinates, distance to the nearest point, and buttons to call 999/112 or send your position by message.</li>
   <li>Hold the phone flat for a correct compass. Locking the screen pauses GPS — reopen the app and it resumes.</li></ol>
-  <p><b>Important:</b> the map is hand-drawn and not to scale, so distances are approximate, especially before the second calibration. CP names and spots are my reading of the drawing — fix them under “Points” if needed.</p>
-  <div class="grid2"><button class="pri" data-b="x">Got it</button></div>`);
-  $('#sh').onclick=e=>{if(e.target.dataset&&e.target.dataset.b==='x'){S.seen=1;save();closeSheet()}};
+  <p><b>Important:</b> the map is hand-drawn and not to scale. Distances are estimates, best after a few calibrations. CP names and positions are a reading of the drawing — fix them under Points.</p>
+  <div class="grid2"><button class="pri" data-b="x">Got it</button></div>`,e=>{if(e.target.dataset.b==='x'){S.seen=1;save();closeSheet()}});
 }
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4200)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)}
 
 /* ---------- offline ---------- */
-let offline=false;
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>caches.match('map.jpg')).then(r=>{offline=!!r;update()}).catch(()=>{})}
-rebuildTrack();update();if(!S.seen)help();
+rebuildTrack();update();if(!S.seen||S.seenVer!==VER){S.seenVer=VER;save();help()}
 }
 </script>
 </body>
